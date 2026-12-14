@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ketersediaan Kuota Penayangan Videotron UNNES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    #unnes-vt-widget {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 12px 36px 12px;
+      box-sizing: border-box;
+    }
+    #unnes-vt-widget *, #unnes-vt-widget *::before, #unnes-vt-widget *::after {
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .vt-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+    .vt-title {
+      margin: 0 0 8px 0;
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .vt-title-accent { color: #1e3a5f; }
+    .vt-subtitle { margin: 0; font-size: 14px; color: #64748b; }
+    .vt-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .vt-cta-btn {
+      display: inline-block;
+      background: #1e3a5f;
+      color: #ffffff;
+      border: 1px solid #1e3a5f;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .vt-cta-btn:hover { background: #152c4a; border-color: #152c4a; }
+    .vt-refresh-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .vt-refresh-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    /* Summary Cards */
+    .vt-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .vt-card { border-radius: 12px; padding: 20px 22px; }
+    .vt-card.card-navy {
+      background: linear-gradient(135deg, #1e3a5f 0%, #152c4a 100%);
+      border: 1px solid #152c4a;
+      color: #ffffff;
+    }
+    .vt-card.card-navy .vt-card-label { color: #bfdbfe; }
+    .vt-card.card-navy .vt-card-value { color: #ffffff; }
+    .vt-card.card-navy .vt-card-note { color: #dbeafe; }
+    .vt-card.card-blue {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid #2563eb;
+    }
+    .vt-card.card-blue .vt-card-label { color: #1d4ed8; }
+    .vt-card.card-blue .vt-card-value { color: #1e3a5f; }
+    .vt-card.card-sky {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-top: 4px solid #0284c7;
+    }
+    .vt-card.card-sky .vt-card-label { color: #0369a1; }
+    .vt-card.card-sky .vt-card-value { color: #0c4a6e; }
+    .vt-card-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .vt-card-value { font-size: 30px; font-weight: 700; line-height: 1.2; }
+    .vt-card-note { font-size: 13px; color: #475569; margin-top: 6px; }
+
+    /* Section Bar */
+    .vt-section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 14px 0;
+    }
+    .vt-section-title { margin: 0; font-size: 19px; font-weight: 700; color: #1e3a5f; }
+
+    /* Toggle Tabs */
+    .vt-tabs {
+      display: inline-flex;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 4px;
+      border-radius: 9px;
+      gap: 4px;
+    }
+    .vt-tab-btn {
+      border: none;
+      background: transparent;
+      color: #1e3a5f;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .vt-tab-btn.active {
+      background: #1e3a5f;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Legend */
+    .vt-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+    .vt-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .vt-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .vt-dot.green { background: #16a34a; }
+    .vt-dot.yellow { background: #d97706; }
+    .vt-dot.red { background: #dc2626; }
+
+    /* Kuota Grid (Per Tanggal) */
+    .vt-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .vt-day-card {
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    .vt-day-card.is-today { border: 2px solid #1e3a5f; background: #eff6ff; }
+    .vt-day-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .vt-today-pill {
+      font-size: 10px;
+      font-weight: 600;
+      background: #1e3a5f;
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 99px;
+    }
+    .vt-bar-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .vt-bar-fill { height: 100%; border-radius: 99px; }
+    .vt-bar-fill.green { background: #16a34a; }
+    .vt-bar-fill.yellow { background: #d97706; }
+    .vt-bar-fill.red { background: #dc2626; }
+    .vt-day-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #475569;
+    }
+    .vt-day-sisa { font-weight: 600; color: #1e3a5f; }
+
+    /* Weekly Grid (Per Minggu) */
+    .vt-week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .vt-week-card {
+      border: 1px solid #dbeafe;
+      border-left: 4px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .vt-week-title { font-size: 15px; font-weight: 700; color: #1e3a5f; margin-bottom: 8px; }
+    .vt-week-stats { font-size: 13px; color: #475569; margin: 6px 0 0 0; }
+
+    /* Badges */
+    .vt-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .vt-badge.green { background: #dcfce7; color: #166534; }
+    .vt-badge.yellow { background: #fef3c7; color: #92400e; }
+    .vt-badge.red { background: #fee2e2; color: #991b1b; }
+    .vt-badge.blue { background: #dbeafe; color: #1e40af; }
+
+    /* Table & Search */
+    .vt-search-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      width: 260px;
+      max-width: 100%;
+      outline: none;
+    }
+    .vt-search-input:focus {
+      border-color: #1e3a5f;
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+    .vt-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+    }
+    .vt-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .vt-table thead th {
+      background: #1e3a5f;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 13px 14px;
+      border-bottom: 1px solid #152c4a;
+      white-space: nowrap;
+    }
+    .vt-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #0f172a;
+      vertical-align: middle;
+    }
+    .vt-table tbody td:nth-child(2),
+    .vt-table tbody td:nth-child(3),
+    .vt-table tbody td:nth-child(4) { white-space: nowrap; }
+    .vt-table tbody td:last-child { min-width: 155px; }
+    .vt-table tbody tr:last-child td { border-bottom: none; }
+    .vt-table tbody tr:hover { background: #f0f7ff; }
+
+    .vt-state-box {
+      text-align: center;
+      padding: 28px 16px;
+      color: #64748b;
+      font-size: 14px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+    .vt-error { color: #991b1b; background: #fef2f2; border-color: #fecaca; }
+    .vt-hidden { display: none !important; }
+    .vt-footer-note { margin-top: 16px; font-size: 12px; color: #94a3b8; text-align: right; }
+  </style>
+</head>
+<body>
+  <div id="unnes-vt-widget">
+    <div class="vt-header">
+      <div>
+        <h2 class="vt-title">
+          Ketersediaan Kuota Penayangan<br>
+          <span class="vt-title-accent">Videotron UNNES</span>
+        </h2>
+        <p class="vt-subtitle">Kapasitas maksimal 10 video tayang bersamaan &bull; Pembaruan otomatis dari database</p>
+      </div>
+      <div class="vt-header-actions">
+        <a href="https://unnes.id/videotron" target="_blank" rel="noopener noreferrer" class="vt-cta-btn">Ajukan Videotron</a>
+        <button type="button" class="vt-refresh-btn" id="vt-refresh-btn">Muat Ulang Data</button>
+      </div>
+    </div>
+
+    <!-- 1. Ringkasan Kuota Hari Ini -->
+    <div class="vt-summary-grid" id="vt-summary">
+      <div class="vt-card card-navy">
+        <div class="vt-card-label">Sisa Kuota Hari Ini</div>
+        <div class="vt-card-value" id="vt-today-sisa">-</div>
+        <div class="vt-card-note" id="vt-today-date">Memuat data...</div>
+      </div>
+      <div class="vt-card card-blue">
+        <div class="vt-card-label">Kuota Terisi Hari Ini</div>
+        <div class="vt-card-value" id="vt-today-terisi">-</div>
+        <div class="vt-card-note">Dari kapasitas 10 video</div>
+      </div>
+      <div class="vt-card card-sky">
+        <div class="vt-card-label">Jadwal Aktif &amp; Akan Datang</div>
+        <div class="vt-card-value" id="vt-total-acara">-</div>
+        <div class="vt-card-note">Permohonan Disetujui / Sedang Ditayangkan</div>
+      </div>
+    </div>
+
+    <!-- 2. Daftar Jadwal Penayangan -->
+    <div class="vt-section-bar">
+      <h3 class="vt-section-title">Daftar Jadwal Penayangan</h3>
+      <input type="text" id="vt-search" class="vt-search-input" placeholder="Cari nama kegiatan/event...">
+    </div>
+
+    <div class="vt-table-wrap">
+      <table class="vt-table">
+        <thead>
+          <tr>
+            <th>Nama Kegiatan / Event / Acara</th>
+            <th>Penayangan Dimulai</th>
+            <th>Penayangan Berakhir</th>
+            <th>Durasi</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="vt-jadwal-body">
+          <tr><td colspan="5" style="text-align:center;color:#64748b;padding:24px;">Memuat daftar jadwal...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. Cek Ketersediaan Kuota (Default: Per Minggu) -->
+    <div class="vt-section-bar">
+      <h3 class="vt-section-title">Cek Ketersediaan Kuota</h3>
+      <div class="vt-tabs">
+        <button type="button" class="vt-tab-btn active" data-view="weekly">Per Minggu</button>
+        <button type="button" class="vt-tab-btn" data-view="daily">Per Tanggal</button>
+      </div>
+    </div>
+
+    <div class="vt-legend">
+      <span class="vt-legend-item"><span class="vt-dot green"></span> Tersedia (&ge; 3 kuota)</span>
+      <span class="vt-legend-item"><span class="vt-dot yellow"></span> Hampir Penuh (1&ndash;2 kuota)</span>
+      <span class="vt-legend-item"><span class="vt-dot red"></span> Penuh (0 kuota)</span>
+    </div>
+
+    <div id="vt-slot-weekly" class="vt-week-grid">
+      <div class="vt-state-box" style="grid-column: 1/-1;">Memuat ketersediaan kuota...</div>
+    </div>
+
+    <div id="vt-slot-daily" class="vt-slot-grid vt-hidden"></div>
+    <div class="vt-footer-note" id="vt-last-sync"></div>
+  </div>
+
+  <script>
+  (function() {
+    const SHEET_URLS = [
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6liH2Ley3SVjpk9lyZIe2zubr2DK8Y5m144XX96zhZ3sU8Y5rQr_7zcpmdwXUtzy_dkd17g0x42PW/pub?gid=813526244&single=true&output=csv",
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6liH2Ley3SVjpk9lyZIe2zubr2DK8Y5m144XX96zhZ3sU8Y5rQr_7zcpmdwXUtzy_dkd17g0x42PW/pub?gid=1435889292&single=true&output=csv"
+    ];
+    const MAX_KUOTA = 10;
+    let allJadwal = [];
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], val = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') { val += '"'; i++; }
+          else if (c === '"') { inQuotes = false; }
+          else { val += c; }
+        } else {
+          if (c === '"') { inQuotes = true; }
+          else if (c === ',') { row.push(val.trim()); val = ""; }
+          else if (c === '\n' || c === '\r') {
+            if (c === '\r' && next === '\n') i++;
+            row.push(val.trim());
+            if (row.some(cell => cell !== "")) rows.push(row);
+            row = []; val = "";
+          } else { val += c; }
+        }
+      }
+      if (val !== "" || row.length > 0) {
+        row.push(val.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function findCol(headers, keywords) {
+      return headers.findIndex(h => keywords.some(k => h.toLowerCase().includes(k)));
+    }
+
+    function getStatusColor(sisa) {
+      if (sisa <= 0) return "red";
+      if (sisa <= 2) return "yellow";
+      return "green";
+    }
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderKuota(rows) {
+      const headers = rows[0] || [];
+      const idxTanggal = findCol(headers, ["tanggal"]);
+      const idxWaktu   = findCol(headers, ["keterangan", "waktu"]);
+      const idxMinggu  = findCol(headers, ["minggu", "periode"]);
+      const idxTerisi  = findCol(headers, ["terisi"]);
+      const idxSisa    = findCol(headers, ["sisa"]);
+      const idxStatus  = findCol(headers, ["status"]);
+
+      const parsed = rows.slice(1).map(r => {
+        const tanggal = r[idxTanggal] || "";
+        const waktu   = idxWaktu >= 0 ? (r[idxWaktu] || "") : "";
+        const minggu  = idxMinggu >= 0 ? (r[idxMinggu] || "") : "";
+        const terisi  = parseInt(r[idxTerisi], 10);
+        const sisa    = parseInt(r[idxSisa], 10);
+        const status  = idxStatus >= 0 ? (r[idxStatus] || "") : "";
+        return {
+          tanggal, waktu, minggu,
+          terisi: isNaN(terisi) ? 0 : terisi,
+          sisa: isNaN(sisa) ? Math.max(0, MAX_KUOTA - (isNaN(terisi) ? 0 : terisi)) : sisa,
+          status
+        };
+      }).filter(d => d.tanggal !== "");
+
+      const upcoming = parsed.filter(d => d.waktu.toLowerCase() !== "sudah lewat");
+      const displayDays = upcoming.length > 0 ? upcoming : parsed;
+
+      const todayItem = displayDays.find(d => d.waktu.toLowerCase() === "hari ini") || displayDays[0];
+      if (todayItem) {
+        const color = getStatusColor(todayItem.sisa);
+        document.getElementById("vt-today-sisa").innerHTML =
+          `${todayItem.sisa} Kuota <span class="vt-badge ${color}" style="vertical-align:middle;margin-left:6px;">${esc(todayItem.status || (todayItem.sisa === 0 ? "Penuh" : "Tersedia"))}</span>`;
+        document.getElementById("vt-today-date").textContent = `Per tanggal ${todayItem.tanggal}`;
+        document.getElementById("vt-today-terisi").textContent = `${todayItem.terisi} / ${MAX_KUOTA}`;
+      }
+
+      const dailyEl = document.getElementById("vt-slot-daily");
+      if (displayDays.length === 0) {
+        dailyEl.innerHTML = `<div class="vt-state-box" style="grid-column:1/-1;">Data rekap kuota belum tersedia.</div>`;
+      } else {
+        dailyEl.innerHTML = displayDays.map(d => {
+          const isToday = d.waktu.toLowerCase() === "hari ini";
+          const color = getStatusColor(d.sisa);
+          const pct = Math.min(100, Math.round((d.terisi / MAX_KUOTA) * 100));
+          return `
+            <div class="vt-day-card ${isToday ? "is-today" : ""}">
+              <div class="vt-day-date">
+                <span>${esc(d.tanggal)}</span>
+                ${isToday ? '<span class="vt-today-pill">Hari Ini</span>' : ""}
+              </div>
+              <div class="vt-bar-track"><div class="vt-bar-fill ${color}" style="width:${pct}%"></div></div>
+              <div class="vt-day-meta"><span>Terisi ${d.terisi}/${MAX_KUOTA}</span><span class="vt-day-sisa">Sisa ${d.sisa}</span></div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const weeklyMap = new Map();
+      displayDays.forEach(d => {
+        const key = d.minggu || "Minggu Ini";
+        if (!weeklyMap.has(key)) weeklyMap.set(key, []);
+        weeklyMap.get(key).push(d);
+      });
+
+      const weeklyEl = document.getElementById("vt-slot-weekly");
+      const weekCards = [];
+      weeklyMap.forEach((days, periode) => {
+        const openDays = days.filter(x => x.sisa > 0).length;
+        const minSisa = Math.min(...days.map(x => x.sisa));
+        const maxSisa = Math.max(...days.map(x => x.sisa));
+        let badgeClass = "green", badgeText = "Tersedia";
+        if (openDays === 0) { badgeClass = "red"; badgeText = "Penuh Semua Hari"; }
+        else if (openDays < days.length || minSisa <= 2) { badgeClass = "yellow"; badgeText = "Sebagian Padat"; }
+
+        weekCards.push(`
+          <div class="vt-week-card">
+            <div class="vt-week-title">${esc(periode)}</div>
+            <span class="vt-badge ${badgeClass}">${badgeText}</span>
+            <div class="vt-week-stats">
+              Tersedia di <strong>${openDays} dari ${days.length} hari</strong><br>
+              Rentang sisa kuota: <strong>${minSisa} &ndash; ${maxSisa} kuota/hari</strong>
+            </div>
+          </div>
+        `);
+      });
+      weeklyEl.innerHTML = weekCards.join("") || `<div class="vt-state-box" style="grid-column:1/-1;">Data mingguan belum tersedia.</div>`;
+    }
+
+    function renderJadwal(rows) {
+      const headers = rows[0] || [];
+      const idxNama   = findCol(headers, ["nama", "kegiatan", "event", "acara"]);
+      const idxMulai  = findCol(headers, ["dimulai", "mulai"]);
+      const idxAkhir  = findCol(headers, ["berakhir", "selesai"]);
+      const idxDurasi = findCol(headers, ["durasi"]);
+      const idxStatus = findCol(headers, ["status"]);
+      const idxKet    = findCol(headers, ["keterangan", "alasan", "catatan"]);
+
+      allJadwal = rows.slice(1).map(r => ({
+        nama:       idxNama >= 0 ? (r[idxNama] || "") : "",
+        mulai:      idxMulai >= 0 ? (r[idxMulai] || "") : "",
+        akhir:      idxAkhir >= 0 ? (r[idxAkhir] || "") : "",
+        durasi:     idxDurasi >= 0 ? (r[idxDurasi] || "") : "",
+        status:     idxStatus >= 0 ? (r[idxStatus] || "") : "Menunggu Persetujuan",
+        keterangan: idxKet >= 0 ? (r[idxKet] || "") : ""
+      })).filter(item => item.nama !== "" && !item.nama.toLowerCase().includes("belum ada jadwal"));
+
+      const aktifCount = allJadwal.filter(item => {
+        const st = item.status.toLowerCase();
+        return st.includes("disetujui") || st.includes("sedang") || st.includes("approved");
+      }).length;
+      document.getElementById("vt-total-acara").textContent = `${aktifCount} Acara`;
+      paintJadwalTable(allJadwal);
+    }
+
+    function paintJadwalTable(list) {
+      const tbody = document.getElementById("vt-jadwal-body");
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:24px;">Tidak ada jadwal penayangan yang cocok.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(item => {
+        const st = item.status.toLowerCase();
+        const isDitolak = st.includes("ditolak") || st.includes("rejected");
+        const isTayang = st.includes("sedang");
+        const isMenunggu = st.includes("menunggu") || st.includes("pending");
+
+        let badgeClass = "blue";
+        if (isDitolak) badgeClass = "red";
+        else if (isTayang) badgeClass = "green";
+        else if (isMenunggu) badgeClass = "yellow";
+
+        const ketHtml = isDitolak && item.keterangan
+          ? `<div style="font-size:11.5px;color:#991b1b;margin-top:5px;line-height:1.35;">${esc(item.keterangan)}</div>`
+          : "";
+        return `
+          <tr>
+            <td><strong>${esc(item.nama)}</strong></td>
+            <td>${esc(item.mulai)}</td>
+            <td>${esc(item.akhir)}</td>
+            <td>${esc(item.durasi)}</td>
+            <td>
+              <span class="vt-badge ${badgeClass}">${esc(item.status)}</span>
+              ${ketHtml}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadData() {
+      try {
+        const responses = await Promise.all(
+          SHEET_URLS.map(url => fetch(url + "&t=" + Date.now(), { cache: "no-store" }).then(res => {
+            if (!res.ok) throw new Error("Gagal memuat CSV (" + res.status + ")");
+            return res.text();
+          }))
+        );
+
+        let foundKuota = false, foundJadwal = false;
+        responses.forEach(csvText => {
+          const rows = parseCSV(csvText);
+          if (rows.length === 0) return;
+          const headerStr = rows[0].join(" ").toLowerCase();
+          if (headerStr.includes("terisi") || headerStr.includes("sisa")) {
+            renderKuota(rows);
+            foundKuota = true;
+          } else if (headerStr.includes("nama kegiatan") || headerStr.includes("penayangan dimulai")) {
+            renderJadwal(rows);
+            foundJadwal = true;
+          }
+        });
+
+        if (!foundKuota) {
+          document.getElementById("vt-slot-weekly").innerHTML = `<div class="vt-state-box vt-error" style="grid-column:1/-1;">Tab rekap kuota belum terbaca.</div>`;
+        }
+        if (!foundJadwal) {
+          document.getElementById("vt-jadwal-body").innerHTML = `<tr><td colspan="5" style="text-align:center;color:#991b1b;padding:20px;">Tab <strong>Jadwal_Publik</strong> belum terbaca.</td></tr>`;
+        }
+
+        const now = new Date();
+        document.getElementById("vt-last-sync").textContent =
+          "Terakhir disinkronkan: " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+      } catch (err) {
+        document.getElementById("vt-slot-weekly").innerHTML =
+          `<div class="vt-state-box vt-error" style="grid-column:1/-1;">Gagal mengambil data dari Google Sheets. Pastikan kedua tab sudah dipublikasikan ke web dalam format CSV.</div>`;
+      }
+    }
+
+    document.querySelectorAll("#unnes-vt-widget .vt-tab-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll("#unnes-vt-widget .vt-tab-btn").forEach(b => b.classList.remove("active"));
+        this.classList.add("active");
+        const view = this.getAttribute("data-view");
+        document.getElementById("vt-slot-daily").classList.toggle("vt-hidden", view !== "daily");
+        document.getElementById("vt-slot-weekly").classList.toggle("vt-hidden", view !== "weekly");
+      });
+    });
+
+    document.getElementById("vt-search").addEventListener("input", function(e) {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = allJadwal.filter(item =>
+        item.nama.toLowerCase().includes(q) ||
+        item.mulai.toLowerCase().includes(q) ||
+        item.akhir.toLowerCase().includes(q) ||
+        item.status.toLowerCase().includes(q) ||
+        item.keterangan.toLowerCase().includes(q)
+      );
+      paintJadwalTable(filtered);
+    });
+
+    document.getElementById("vt-refresh-btn").addEventListener("click", loadData);
+    loadData();
+    setInterval(loadData, 120000);
+  })();
+  </script>
+</body>
+</html>
